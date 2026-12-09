@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Mobilyam Gelsin — İstanbul’da gömme dolap ve özel tasarım mobilya";
+export const alt = "Mobilyam Gelsin";
 
 export default function OpenGraphImage() {
   return new ImageResponse(

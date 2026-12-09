@@ -52,9 +52,9 @@ const PRODUCT_COPY: Record<string, { nameEn: string; nameAr: string; description
   },
   "soft-komodin": {
     nameEn: "Soft Nightstand",
-    nameAr: "كومودينة سوفت",
+    nameAr: "كومودينو سوفت",
     descriptionEn: "A nightstand for the bedroom.",
-    descriptionAr: "كومودينة لغرفة النوم.",
+    descriptionAr: "كومودينو لغرفة النوم.",
   },
   "elegance-sifonyer": {
     nameEn: "Elegance Dresser",

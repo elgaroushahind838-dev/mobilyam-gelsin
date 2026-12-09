@@ -23,7 +23,7 @@ export default async function RootLayout({
   const lang = seoLang((await headers()).get("x-site-lang"));
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="scroll-smooth">
-      <body className={inter.className}>
+      <body className={`${inter.className} overflow-x-clip`}>
         <LanguageProvider initialLang={uiLang(lang)}>
           {children}
         </LanguageProvider>

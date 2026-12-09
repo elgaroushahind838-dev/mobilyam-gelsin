@@ -17,7 +17,7 @@ export async function PATCH(request: Request, context: Context) {
   const body = await request.json().catch(() => ({}));
   const input = productFromBody(body, existing);
   if (typeof input === "string") return NextResponse.json({ error: input }, { status: 400 });
-  const product = await store.updateProduct(id, { ...input, nameEn: existing.nameEn, nameAr: existing.nameAr, descriptionEn: existing.descriptionEn, descriptionAr: existing.descriptionAr, slug: existing.slug });
+  const product = await store.updateProduct(id, { ...input, slug: existing.slug });
   return NextResponse.json({ product });
 }
 

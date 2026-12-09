@@ -28,7 +28,7 @@ const translations = {
     cPortmanto: "Portmanto",
     
     secKoleksiyonlar: "Düğün Paketleri",
-    stokta: "Stokta Mevcut",
+    stokta: "Siparişe özel üretim",
     detaylar: "Detayları İncele",
     whatsapp: "WhatsApp ile Sipariş",
     
@@ -63,7 +63,7 @@ const translations = {
     haritadaAc: "Google Haritalar'da aç",
     bizeUlasin: "BİZE ULAŞIN",
     iletisimKartBaslik: "Hayalinizdeki Yaşam Alanını Birlikte Tasarlayalım",
-    iletisimKartMetin: "Koleksiyonlarımız hakkında detaylı bilgi almak veya özel projeleriniz için tasarım ekibimizle görüşmek için bizimle iletişime geçin.",
+    iletisimKartMetin: "Koleksiyonlarımız hakkında detaylı bilgi almak veya özel projeleriniz için iç mimarlarımızla görüşmek için bizimle iletişime geçin.",
     whatsappHemen: "WhatsApp ile Hemen Bilgi Alın",
     elIsciligi: "%100 El İşçiliği"
   },
@@ -87,7 +87,7 @@ const translations = {
     cPortmanto: "Hall Stand",
     
     secKoleksiyonlar: "Wedding Packages",
-    stokta: "In Stock",
+    stokta: "Made to order",
     detaylar: "View Details",
     whatsapp: "Order via WhatsApp",
     
@@ -122,7 +122,7 @@ const translations = {
     haritadaAc: "Open in Google Maps",
     bizeUlasin: "CONTACT US",
     iletisimKartBaslik: "Let’s Design the Living Space You Imagine, Together",
-    iletisimKartMetin: "Get in touch for a closer look at our collections, or to talk with our design team about your custom projects.",
+    iletisimKartMetin: "Get in touch for a closer look at our collections, or to talk with our interior designers about your custom projects.",
     whatsappHemen: "Get Information on WhatsApp Right Away",
     elIsciligi: "100% Handcrafted"
   },
@@ -133,7 +133,7 @@ const translations = {
     aciklama: "نصمّم ونصنع الأثاث الخاص والخزائن الثابتة وفق مساحة معيشتك.",
     yerelGiris: "نجهّز الخزائن والأثاث على مقاس بيتك. نأخذ المقاس معك، ونصنع القطع في ورشتنا في إسطنبول.",
     heroAlt: "غرفة معيشة مضيئة في إسطنبول بأثاث حسب التصميم",
-    atolyeAlt: "قطعة تجهَّز في ورشة موبيليام غيلسين للأثاث",
+    atolyeAlt: "قطعة تجهَّز في ورشة Mobilyam Gelsin للأثاث",
     imalatAlt: "تفصيل من صناعة الأثاث في ورشة إسطنبول",
     buton1: "اكتشف المجموعة",
     buton2: "ورشتنا",
@@ -146,7 +146,7 @@ const translations = {
     cPortmanto: "وحدة المدخل",
     
     secKoleksiyonlar: "باقات الزفاف",
-    stokta: "متوفر في المخزون",
+    stokta: "تصنيع حسب الطلب",
     detaylar: "عرض التفاصيل",
     whatsapp: "اطلب عبر واتساب",
     
@@ -180,7 +180,7 @@ const translations = {
     haritadaAc: "افتح في خرائط Google",
     bizeUlasin: "تواصل معنا",
     iletisimKartBaslik: "لنصمّم معاً مساحة المعيشة التي تتخيلها",
-    iletisimKartMetin: "تواصلوا معنا للاطلاع على مجموعاتنا عن قرب، أو للحديث مع فريق التصميم عن مشاريعكم الخاصة.",
+    iletisimKartMetin: "تواصلوا معنا للاطلاع على مجموعاتنا عن قرب، أو للحديث مع مصممينا الداخليين عن مشاريعكم الخاصة.",
     whatsappHemen: "احصلوا على المعلومات عبر واتساب فوراً",
     elIsciligi: "صناعة يدوية 100%"
   }
@@ -292,8 +292,13 @@ export default function Home() {
   }, []);
   
   const sendWhatsApp = (productName?: string, imageUrl?: string) => {
-    const phoneNumber = "905514835322"; 
-    let message = t.whatsappHemen;
+    const phoneNumber = "905514835322";
+    const info = {
+      TR: "Merhaba, bilgi almak istiyorum.",
+      EN: "Hello, I'd like some information.",
+      AR: "مرحباً، أود الحصول على معلومات.",
+    } as const;
+    let message: string = info[lang];
 
     if (productName) {
       let imgLink = "";
@@ -302,11 +307,11 @@ export default function Home() {
       }
       
       if (lang === 'AR') {
-        message = `مرحباً، أنا مهتم بهذا المنتج/الباقة:\n\n*${productName}*\n\nرابط صورة الموديل: ${imgLink}`;
+        message = `مرحباً، أود الحصول على معلومات عن:\n\n*${productName}*\n\nرابط الصورة: ${imgLink}`;
       } else if (lang === 'EN') {
-        message = `Hello, I am interested in this product/package:\n\n*${productName}*\n\nImage link: ${imgLink}`;
+        message = `Hello, I would like some information about:\n\n*${productName}*\n\nImage link: ${imgLink}`;
       } else {
-        message = `Merhaba, şu ürünle/paketle ilgileniyorum:\n\n*${productName}*\n\nGörsel: ${imgLink}`;
+        message = `Merhaba, şu ürün hakkında bilgi almak istiyorum:\n\n*${productName}*\n\nGörsel: ${imgLink}`;
       }
     }
 
@@ -451,20 +456,20 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 md:gap-10">
             {(packages ?? t.paketler.map((paket, index) => ({
-              slug: paket.isim1.toLowerCase(),
+              slug: ["ekonomik", "standart", "premium"][index],
               cardLine1: { tr: paket.isim1, en: paket.isim1, ar: paket.isim1 },
               cardLine2: { tr: paket.isim2, en: paket.isim2, ar: paket.isim2 },
               coverImage: packageImages[index],
               name: { tr: `${paket.isim1} ${paket.isim2}`, en: `${paket.isim1} ${paket.isim2}`, ar: `${paket.isim1} ${paket.isim2}` },
-            }))).map((paket) => (
-              <motion.div variants={fadeUpItem} key={paket.slug} className="bg-white rounded-[32px] overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.03)] border border-[#f0ece6] flex flex-col hover:shadow-xl transition-shadow duration-500">
+            }))).map((paket, index) => (
+              <motion.div variants={fadeUpItem} key={`${paket.slug}-${index}`} className="bg-white rounded-[32px] overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.03)] border border-[#f0ece6] flex flex-col hover:shadow-xl transition-shadow duration-500">
                 <div className="relative h-[380px] w-full overflow-hidden bg-[#f4f2f0]">
                   <Image src={paket.coverImage} alt={`${paket.name[lang === "EN" ? "en" : lang === "AR" ? "ar" : "tr"]} — ${t.secKoleksiyonlar}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 </div>
                 <div className="p-10 flex flex-col flex-grow">
                   <div className="flex justify-between items-start mb-10">
                     <h3 className="text-[36px] font-serif text-[#241a0e] leading-[1.15]">
-                      {paket.cardLine1[lang === "EN" ? "en" : lang === "AR" ? "ar" : "tr"]}<br/>{paket.cardLine2[lang === "EN" ? "en" : lang === "AR" ? "ar" : "tr"]}
+                      <bdi dir="auto">{paket.cardLine1[lang === "EN" ? "en" : lang === "AR" ? "ar" : "tr"]}</bdi><br/><bdi dir="auto">{paket.cardLine2[lang === "EN" ? "en" : lang === "AR" ? "ar" : "tr"]}</bdi>
                     </h3>
                     <div className="flex items-center gap-1.5 text-[#0fa153] pt-2">
                       <CheckCircle2 size={16} className="fill-[#0fa153] text-white" />
@@ -488,7 +493,7 @@ export default function Home() {
                         className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#22c55e] px-4 py-4 text-center text-[15px] font-semibold leading-none tracking-wide text-white transition-colors hover:bg-[#1ca64e] sm:py-5 sm:text-[17px]"
                       >
                         <MessageCircle size={20} className="shrink-0 fill-white" aria-hidden="true" />
-                        <span className="whitespace-nowrap">{t.whatsapp}</span>
+                        <span className="text-balance">{t.whatsapp}</span>
                       </button>
                     </div>
                   </div>
@@ -525,7 +530,7 @@ export default function Home() {
               <div className="flex gap-16">
                 <div>
                   <p className="text-3xl md:text-4xl font-serif text-[#2a241e] mb-2">{t.hikayemizStat1Sayi}</p>
-                  <p className="text-[11px] font-bold text-[#8c7f73] uppercase tracking-wider">{t.hikayemizStat1Yazi}</p>
+                  <p className="text-xs font-bold text-[#8c7f73] uppercase tracking-wider">{t.hikayemizStat1Yazi}</p>
                 </div>
               </div>
             </motion.div>
@@ -589,11 +594,11 @@ export default function Home() {
                   <div className="flex flex-col flex-grow px-1">
                     <div className="flex justify-between items-center mb-3">
                       <span className="text-[14px] font-bold text-[#8c7f73] tracking-wide">
-                        {urun.kategori[lang as keyof typeof urun.kategori]}
+                        <bdi dir="auto">{urun.kategori[lang as keyof typeof urun.kategori]}</bdi>
                       </span>
                     </div>
                     <h3 className="text-[19px] font-bold text-[#2a241e] group-hover:text-[#ba7e6a] transition-colors">
-                      {urun.isim[lang as keyof typeof urun.isim]}
+                      <bdi dir="auto">{urun.isim[lang as keyof typeof urun.isim]}</bdi>
                     </h3>
                     {urun.renkler && (
                       <div className="flex gap-2.5 mt-5">
@@ -683,7 +688,7 @@ export default function Home() {
                 className="mb-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#22c55e] px-3 py-4 text-center text-[13px] font-bold leading-none text-white shadow-sm transition-colors hover:bg-[#1ca64e] hover:shadow-md min-[380px]:text-[14px] min-[414px]:px-4 min-[414px]:text-[15px] sm:px-6 sm:py-5 sm:text-[16px]"
               >
                 <MessageCircle size={18} className="shrink-0 fill-white" aria-hidden="true" />
-                <span className="whitespace-nowrap">{t.whatsappHemen}</span>
+                <span className="text-balance">{t.whatsappHemen}</span>
               </button>
 
               <div className="flex items-center justify-center text-[#52525b]">

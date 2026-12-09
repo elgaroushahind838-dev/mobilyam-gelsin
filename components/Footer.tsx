@@ -54,8 +54,16 @@ export default function Footer() {
     if (pathname !== "/") return;
     event.preventDefault();
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.pushState(null, "", `/#${id}`);
+    const params = new URLSearchParams(window.location.search);
+    const query = params.toString();
+    window.history.pushState(null, "", `/${query ? `?${query}` : ""}#${id}`);
   };
+
+  const address = {
+    TR: "385. Sokak, Yunus Emre Mahallesi, Esenyurt, İstanbul",
+    EN: "385. Sokak, Yunus Emre Neighbourhood, Esenyurt, Istanbul",
+    AR: "385. Sokak، حي يونس إمره، إسنيورت، إسطنبول",
+  }[lang as "TR" | "EN" | "AR"];
 
   return (
       <footer id="iletisim" className="scroll-mt-28 bg-[#5a544c] text-[#fdfcfb] py-16 md:py-20">
@@ -77,10 +85,10 @@ export default function Footer() {
               {t.fHizliLinkler}
             </h4>
             <div className="flex flex-col gap-4">
-              <Link href="/#koleksiyonlar" scroll={false} onClick={(event) => scrollToHomeSection(event, "koleksiyonlar")} className="text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.kolBaslik}</Link>
-              <Link href="#" className="text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fUrunler}</Link>
-              <Link href="/#hakkimizda" scroll={false} onClick={(event) => scrollToHomeSection(event, "hakkimizda")} className="text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fHakkimizdaLink}</Link>
-              <Link href="/#iletisim" scroll={false} onClick={(event) => scrollToHomeSection(event, "iletisim")} className="text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fIletisim}</Link>
+              <Link href="/#koleksiyonlar" scroll={false} onClick={(event) => scrollToHomeSection(event, "koleksiyonlar")} className="inline-flex min-h-10 items-center text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.kolBaslik}</Link>
+              <Link href="/kategori/yatak-odasi" className="inline-flex min-h-10 items-center text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fUrunler}</Link>
+              <Link href="/#hakkimizda" scroll={false} onClick={(event) => scrollToHomeSection(event, "hakkimizda")} className="inline-flex min-h-10 items-center text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fHakkimizdaLink}</Link>
+              <Link href="/#iletisim" scroll={false} onClick={(event) => scrollToHomeSection(event, "iletisim")} className="inline-flex min-h-10 items-center text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fIletisim}</Link>
             </div>
           </div>
 
@@ -89,8 +97,8 @@ export default function Footer() {
               {t.fDestek}
             </h4>
             <div className="flex flex-col gap-5">
-              <Link href="#" className="text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fGizlilik}</Link>
-              <a href="https://wa.me/905514835322" target="_blank" rel="noreferrer" className="text-white font-semibold hover:text-white/80 transition-colors text-[15px] w-fit">{t.fWaSiparis}</a>
+              <Link href="/gizlilik" className="inline-flex min-h-10 items-center text-white/80 hover:text-white transition-colors text-[15px] w-fit">{t.fGizlilik}</Link>
+              <a href="https://wa.me/905514835322" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center text-white font-semibold hover:text-white/80 transition-colors text-[15px] w-fit">{t.fWaSiparis}</a>
               <a href="tel:+905514835322" className="flex items-center gap-3 text-white font-bold hover:text-white/80 transition-colors group mt-2 w-fit">
                 <Phone size={20} className="text-white/80 group-hover:text-white transition-colors" />
                 <bdi dir="ltr" style={{ unicodeBidi: "isolate" }}>+90 551 483 53 22</bdi>
@@ -99,7 +107,7 @@ export default function Footer() {
                 <Mail size={20} className="text-white/80 group-hover:text-white transition-colors" />
                 info@mobilyam-gelsin.com
               </a>
-              <p className="text-sm text-white/80">385. Sokak, Yunus Emre Mahallesi, Esenyurt, İstanbul</p>
+              <p className="text-sm text-white/80"><bdi dir="auto">{address}</bdi></p>
             </div>
           </div>
 
@@ -159,7 +167,7 @@ export default function Footer() {
               <button 
                 key={l}
                 onClick={() => setLang(l)}
-                className={`text-[13px] font-medium transition-colors ${lang === l ? "text-white" : "text-white/50 hover:text-white"}`}
+                className={`inline-flex min-h-10 items-center text-[13px] font-medium transition-colors ${lang === l ? "text-white" : "text-white/50 hover:text-white"}`}
               >
                 {l === 'TR' ? 'Türkçe' : l === 'EN' ? 'English' : 'العربية'}
               </button>

@@ -35,11 +35,11 @@ const shared = {
   chairs: text("6 veya 8 Kişilik Seçenekler", "6 or 8 Person Options", "خيارات لـ 6 أو 8 أشخاص"),
   expert: text(
     "İç mimarlarımız konfigürasyon yapabilir.",
-    "Our interior architects can set up the configuration.",
+    "Our interior designers can set up the configuration.",
     "يمكن لمصممينا الداخليين إعداد هذا التكوين.",
   ),
   fabrics: [
-    text("BUKLET", "BOUCLE", "بوكليت"),
+    text("Bukle", "Bouclé", "بوكليه"),
     text("KETEN", "LINEN", "كتان"),
     text("KADİFE", "VELVET", "مخمل"),
   ],
@@ -91,7 +91,7 @@ export const SEED_PACKAGES: WeddingPackage[] = [
     displayOrder: 0,
     cardLine1: text("Ekonomik", "Economy", "الباقة"),
     cardLine2: text("Paket", "Package", "الاقتصادية"),
-    name: text("Ekonomik Düğün Paketi", "Economy Wedding Package", "باقة الزفاف الاقتصادية"),
+    name: text("Ekonomik Düğün Paketi", "Economy", "باقة الزفاف الاقتصادية"),
     coverImage: "/images/oturma-odasi.jpg",
     images: {
       bed: ["/images/kutu.jpeg", "https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800&auto=format&fit=crop", "https://images.unsplash.com/photo-1505692952047-1a78307da8f2?q=80&w=800&auto=format&fit=crop"],
