@@ -132,6 +132,10 @@ export function productFromBody(
     bestSeller?: boolean;
     bestSellerOrder?: number;
     subtypeSlug?: string | null;
+    nameEn?: string;
+    nameAr?: string;
+    descriptionEn?: string;
+    descriptionAr?: string;
   },
 ): ProductInput | string {
   const invalid = schemaError(productSchema, body);
@@ -152,13 +156,18 @@ export function productFromBody(
       : existingImages.filter(isSafeMediaUrl);
   if (!images.filter(Boolean).length) return "En az bir ürün fotoğrafı yükleyin.";
   const subtypeSlug = body.subtypeSlug === null || body.subtypeSlug === "" ? null : String(body.subtypeSlug ?? existing?.subtypeSlug ?? "").trim() || null;
+  const nameEn = String(body.nameEn ?? existing?.nameEn ?? "").trim();
+  const nameAr = String(body.nameAr ?? existing?.nameAr ?? "").trim();
+  const descriptionEn = String(body.descriptionEn ?? existing?.descriptionEn ?? "").trim();
+  const descriptionAr = String(body.descriptionAr ?? existing?.descriptionAr ?? "").trim();
+  if (!nameEn || !nameAr || !descriptionEn || !descriptionAr) return "İngilizce ve Arapça ad ve açıklama gerekli.";
   return {
     name,
-    nameEn: String(body.nameEn ?? name),
-    nameAr: String(body.nameAr ?? name),
+    nameEn,
+    nameAr,
     description,
-    descriptionEn: String(body.descriptionEn ?? description),
-    descriptionAr: String(body.descriptionAr ?? description),
+    descriptionEn,
+    descriptionAr,
     price: existing?.price ?? "",
     priceAmount: existing?.priceAmount ?? 0,
     categorySlug: category.slug,

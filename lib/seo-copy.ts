@@ -56,7 +56,7 @@ const HOME: Copy = {
   ar: {
     title: "خزائن مدمجة وأثاث حسب المقاس في إسطنبول | Mobilyam Gelsin",
     description:
-      "خزائن ملابس مدمجة وأبواب منزلقة وأثاث بمقاس المساحة في إسطنبول. موبيليام غيلسين تصنّعها في ورشتها بإسنيورت.",
+      "خزائن ملابس مدمجة وأبواب منزلقة وأثاث بمقاس المساحة في إسطنبول. تصنّعها Mobilyam Gelsin في ورشتها بإسنيورت.",
   },
 };
 
@@ -74,7 +74,7 @@ const CATEGORY: Record<string, Copy> = {
     },
     ar: {
       title: "أطقم غرف نوم وخزائن في إسطنبول | Mobilyam Gelsin",
-      description: "خزائن ملابس وخزائن مدمجة وكومودينة وطاولة زينة بمقاس غرفتك في إسطنبول.",
+      description: "خزائن ملابس وخزائن مدمجة وكومودينو وطاولة زينة بمقاس غرفتك في إسطنبول.",
     },
   },
   "genc-odasi": {
@@ -198,7 +198,7 @@ const CATEGORY_INTRO: Record<string, Record<SeoLang, string>> = {
   "yatak-odasi": {
     tr: "Yatak odası takımı, gardırop modelleri, başucu komodin ve makyaj masasını İstanbul’daki atölyemizde ölçüye göre üretiyoruz.",
     en: "Bedroom sets, wardrobes, bedside tables, and vanity tables are made to measure in our Istanbul workshop.",
-    ar: "نصنع أطقم غرف النوم والخزائن والكومودينة وطاولة الزينة في إسطنبول وفق المقاس.",
+    ar: "نصنع أطقم غرف النوم والخزائن والكومودينو وطاولة الزينة في إسطنبول وفق المقاس.",
   },
   "genc-odasi": {
     tr: "Genç odası için ranza ve kişiye özel mobilyayı İstanbul’da, odanın ölçüsüne göre hazırlıyoruz.",
@@ -231,97 +231,221 @@ export function categoryIntro(slug: string, lang: SeoLang): string {
   return CATEGORY_INTRO[slug]?.[lang] ?? "";
 }
 
-function productFocus(slug: string, categorySlug: string): Record<SeoLang, { titleBit: string; tail: string }> {
+const PRIVACY: Copy = {
+  tr: {
+    title: "Gizlilik Politikası | Mobilyam Gelsin",
+    description: "Mobilyam Gelsin sitesinde analitik, WhatsApp iletişimi ve atölye bilgileri. Vitrinde Facebook pikseli yoktur.",
+  },
+  en: {
+    title: "Privacy Policy | Mobilyam Gelsin",
+    description: "Analytics, WhatsApp contact, and workshop details for Mobilyam Gelsin. The storefront does not run a Facebook pixel.",
+  },
+  ar: {
+    title: "سياسة الخصوصية | Mobilyam Gelsin",
+    description: "تحليلات الزيارات والتواصل عبر واتساب ومعلومات الورشة. لا يعمل بكسل فيسبوك على واجهة الموقع.",
+  },
+};
+
+function focus(tr: string, en: string, ar: string, trTail: string, enTail: string, arTail: string) {
+  return {
+    tr: { titleBit: tr, tail: trTail },
+    en: { titleBit: en, tail: enTail },
+    ar: { titleBit: ar, tail: arTail },
+  };
+}
+
+function productFocus(slug: string, categorySlug: string, subtype = ""): Record<SeoLang, { titleBit: string; tail: string }> {
+  if (categorySlug === "oturma-odasi" || subtype === "koltuk" || subtype === "orta-sehpa" || subtype === "tv-unitesi") {
+    return focus(
+      "Oturma Odası Mobilyası İstanbul",
+      "Living Room Furniture in Istanbul",
+      "أثاث غرفة معيشة في إسطنبول",
+      "Koltuk takımı, İstanbul’daki atölyemizde ölçüye göre üretilir.",
+      "A seating set made to measure in our Istanbul workshop.",
+      "طقم جلوس يُصنع حسب المقاس في ورشتنا في إسطنبول.",
+    );
+  }
+  if (categorySlug === "yemek-odasi" || subtype === "yemek-masasi" || subtype === "vitrin") {
+    return focus(
+      "Yemek Odası Mobilyası İstanbul",
+      "Dining Furniture in Istanbul",
+      "أثاث غرفة طعام في إسطنبول",
+      "Yemek masası, İstanbul’da mekân ölçüsüne göre üretilir.",
+      "A dining piece made to the size of the room in Istanbul.",
+      "قطعة لغرفة الطعام تُصنع في إسطنبول وفق مقاس المكان.",
+    );
+  }
+  if (categorySlug === "ofis" || subtype === "calisma-masasi" || subtype === "kitaplik") {
+    if (subtype === "kitaplik" || slug.includes("kitaplik")) {
+      return focus(
+        "Kitaplık İstanbul",
+        "Bookcase in Istanbul",
+        "مكتبة في إسطنبول",
+        "Kitaplık, İstanbul’daki atölyemizde ölçüye göre üretilir.",
+        "A bookcase made to measure in our Istanbul workshop.",
+        "مكتبة تُصنع حسب المقاس في ورشتنا في إسطنبول.",
+      );
+    }
+    return focus(
+      "Çalışma Masası İstanbul",
+      "Desk in Istanbul",
+      "مكتب في إسطنبول",
+      "Çalışma masası, İstanbul’daki atölyemizde üretilir.",
+      "A desk made in our Istanbul workshop.",
+      "مكتب يُصنع في ورشتنا في إسطنبول.",
+    );
+  }
+  if (categorySlug === "portmanto" || subtype === "portmanto" || subtype === "ayakkabilik") {
+    return focus(
+      "Portmanto İstanbul",
+      "Hall Stand in Istanbul",
+      "وحدة مدخل في إسطنبول",
+      "Giriş için portmanto, İstanbul’da özel ölçüyle üretilir.",
+      "An entryway hall stand made to measure in Istanbul.",
+      "وحدة مدخل بمقاس البهو، من إسطنبول.",
+    );
+  }
+  if (categorySlug === "genc-odasi" || subtype === "ranza" || subtype === "genc-gardrop") {
+    if (subtype === "genc-gardrop" || (slug.includes("dolap") && !slug.includes("ranza"))) {
+      return focus(
+        "Genç Odası Gardırop İstanbul",
+        "Youth Room Wardrobe in Istanbul",
+        "خزانة غرفة شباب في إسطنبول",
+        "Genç odası gardırobu, İstanbul’da odaya göre üretilir.",
+        "A wardrobe for a youth room, made to the room in Istanbul.",
+        "خزانة لغرفة الشباب، تُصنع في إسطنبول وفق الغرفة.",
+      );
+    }
+    return focus(
+      "Ranza İstanbul",
+      "Bunk Bed in Istanbul",
+      "سرير بطابقين في إسطنبول",
+      "Genç odası için ranza, İstanbul’da kişiye özel üretilir.",
+      "A bunk bed for a youth room, made to order in Istanbul.",
+      "سرير بطابقين لغرفة الشباب، يُصنع حسب الطلب في إسطنبول.",
+    );
+  }
   if (slug.includes("surgulu")) {
-    return {
-      tr: { titleBit: "Sürgülü Dolap İstanbul", tail: "Sürgülü gardırop, İstanbul’daki atölyemizde ölçüye göre üretilir." },
-      en: { titleBit: "Sliding Wardrobe in Istanbul", tail: "A sliding-door wardrobe made to measure in Istanbul." },
-      ar: { titleBit: "خزانة منزلقة في إسطنبول", tail: "خزانة بأبواب منزلقة تُصنع حسب المقاس في إسطنبول." },
-    };
+    return focus(
+      "Sürgülü Dolap İstanbul",
+      "Sliding Wardrobe in Istanbul",
+      "خزانة منزلقة في إسطنبول",
+      "Sürgülü gardırop, İstanbul’daki atölyemizde ölçüye göre üretilir.",
+      "A sliding-door wardrobe made to measure in Istanbul.",
+      "خزانة بأبواب منزلقة تُصنع حسب المقاس في إسطنبول.",
+    );
   }
-  if (slug.includes("ranza") || categorySlug === "genc-odasi") {
-    return {
-      tr: { titleBit: "Ranza İstanbul", tail: "Genç odası için ranza, İstanbul’da kişiye özel üretilir." },
-      en: { titleBit: "Bunk Bed in Istanbul", tail: "A bunk bed for a youth room, made to order in Istanbul." },
-      ar: { titleBit: "سرير بطابقين في إسطنبول", tail: "سرير بطابقين لغرفة الشباب، يُصنع حسب الطلب في إسطنبول." },
-    };
+  if (subtype === "makyaj-masasi" || slug.includes("makyaj")) {
+    return focus(
+      "Makyaj Masası İstanbul",
+      "Vanity Table in Istanbul",
+      "طاولة زينة في إسطنبول",
+      "Makyaj masası, İstanbul’da yatak odanıza göre üretilir.",
+      "A vanity table made for your bedroom in Istanbul.",
+      "طاولة زينة لغرفة النوم، تُصنع في إسطنبول.",
+    );
   }
-  if (slug.includes("komodin") || slug.includes("sifonyer")) {
-    return {
-      tr: { titleBit: "Komodin İstanbul", tail: "Başucu ve komodin, yatak odası için İstanbul’daki atölyemizde üretilir." },
-      en: { titleBit: "Nightstand in Istanbul", tail: "A bedside table made for the bedroom in Istanbul." },
-      ar: { titleBit: "كومودينة في إسطنبول", tail: "كومودينة بجانب السرير، تُصنع في إسطنبول." },
-    };
+  if (subtype === "komodin" || slug.includes("komodin")) {
+    return focus(
+      "Komodin İstanbul",
+      "Nightstand in Istanbul",
+      "كومودينو في إسطنبول",
+      "Başucu komodin, yatak odası için İstanbul’daki atölyemizde üretilir.",
+      "A bedside table made for the bedroom in Istanbul.",
+      "كومودينو بجانب السرير، يُصنع في إسطنبول.",
+    );
   }
-  if (slug.includes("makyaj")) {
-    return {
-      tr: { titleBit: "Makyaj Masası İstanbul", tail: "Makyaj masası, İstanbul’da yatak odanıza göre üretilir." },
-      en: { titleBit: "Vanity Table in Istanbul", tail: "A vanity table made for your bedroom in Istanbul." },
-      ar: { titleBit: "طاولة زينة في إسطنبول", tail: "طاولة زينة لغرفة النوم، تُصنع في إسطنبول." },
-    };
+  if (subtype === "sifonyer" || slug.includes("sifonyer")) {
+    return focus(
+      "Şifonyer İstanbul",
+      "Dresser in Istanbul",
+      "تسريحة في إسطنبول",
+      "Şifonyer, İstanbul’da yatak odası için üretilir.",
+      "A dresser made for the bedroom in Istanbul.",
+      "تسريحة لغرفة النوم، تُصنع في إسطنبول.",
+    );
   }
-  if (categorySlug === "portmanto" || slug.includes("portmanto")) {
-    return {
-      tr: { titleBit: "Portmanto İstanbul", tail: "Giriş için portmanto, İstanbul’da özel ölçüyle üretilir." },
-      en: { titleBit: "Hall Stand in Istanbul", tail: "An entryway hall stand made to measure in Istanbul." },
-      ar: { titleBit: "وحدة مدخل في إسطنبول", tail: "وحدة مدخل بمقاس البهو، من إسطنبول." },
-    };
-  }
-  if (categorySlug === "ofis") {
-    return {
-      tr: { titleBit: "Çalışma Odası Mobilyası İstanbul", tail: "Çalışma masası, İstanbul’daki atölyemizde üretilir." },
-      en: { titleBit: "Study Furniture in Istanbul", tail: "A desk made in our Istanbul workshop." },
-      ar: { titleBit: "أثاث مكتب في إسطنبول", tail: "مكتب يُصنع في ورشتنا في إسطنبول." },
-    };
-  }
-  if (slug.includes("yatak") && !slug.includes("dolap")) {
-    return {
-      tr: { titleBit: "Yatak Odası Takımı İstanbul", tail: "Yatak odası için parça, İstanbul’daki atölyemizde üretilir." },
-      en: { titleBit: "Bedroom Furniture in Istanbul", tail: "A bedroom piece made in our Istanbul workshop." },
-      ar: { titleBit: "أثاث غرفة نوم في إسطنبول", tail: "قطعة لغرفة النوم، تُصنع في إسطنبول." },
-    };
+  if (subtype === "yatak" || slug.includes("baza") || (slug.includes("yatak") && !slug.includes("dolap"))) {
+    return focus(
+      "Yatak Odası Takımı İstanbul",
+      "Bedroom Furniture in Istanbul",
+      "أثاث غرفة نوم في إسطنبول",
+      "Yatak odası için parça, İstanbul’daki atölyemizde üretilir.",
+      "A bedroom piece made in our Istanbul workshop.",
+      "قطعة لغرفة النوم، تُصنع في إسطنبول.",
+    );
   }
   if (categorySlug === "yatak-odasi") {
-    return {
-      tr: { titleBit: "Gömme Gardırop İstanbul", tail: "Gömme dolap ve gardırop, İstanbul’da yatak odanıza göre üretilir." },
-      en: { titleBit: "Fitted Wardrobe in Istanbul", tail: "A fitted wardrobe made for your bedroom in Istanbul." },
-      ar: { titleBit: "خزانة مدمجة في إسطنبول", tail: "خزانة ملابس مدمجة لغرفة النوم، تُصنع في إسطنبول." },
-    };
+    return focus(
+      "Gardırop İstanbul",
+      "Wardrobe in Istanbul",
+      "خزانة ملابس في إسطنبول",
+      "Gardırop, İstanbul’da yatak odanıza göre üretilir.",
+      "A wardrobe made for your bedroom in Istanbul.",
+      "خزانة ملابس لغرفة النوم، تُصنع في إسطنبول.",
+    );
   }
-  return {
-    tr: { titleBit: "Özel Tasarım Mobilya İstanbul", tail: "Kişiye özel mobilya, İstanbul’daki atölyemizde üretilir." },
-    en: { titleBit: "Custom Furniture in Istanbul", tail: "Made-to-measure furniture from our Istanbul workshop." },
-    ar: { titleBit: "أثاث حسب التصميم في إسطنبول", tail: "أثاث بمقاس المكان، من ورشة إسطنبول." },
-  };
+  return focus(
+    "Özel Tasarım Mobilya İstanbul",
+    "Custom Furniture in Istanbul",
+    "أثاث حسب التصميم في إسطنبول",
+    "Kişiye özel mobilya, İstanbul’daki atölyemizde üretilir.",
+    "Made-to-measure furniture from our Istanbul workshop.",
+    "أثاث بمقاس المكان، من ورشة إسطنبول.",
+  );
 }
 
 function knownProduct(slug: string) {
   return SEED_PRODUCTS.find((item) => item.slug === slug);
 }
 
-export function pageCopy(pathname: string, lang: SeoLang, productName?: string, productDescription?: string): { title: string; description: string } {
+export function pageCopy(
+  pathname: string,
+  lang: SeoLang,
+  productName?: string,
+  productDescription?: string,
+  categorySlug?: string,
+  subtypeSlug?: string,
+): { title: string; description: string } {
   if (pathname === "/" || pathname === "") return HOME[lang];
+  if (pathname === "/gizlilik") return PRIVACY[lang];
   const category = pathname.match(/^\/kategori\/([^/]+)\/?$/);
   if (category && CATEGORY[category[1]]) return CATEGORY[category[1]][lang];
   const pack = pathname.match(/^\/paket\/([^/]+)\/?$/);
-  if (pack && PACKAGES[pack[1]]) return PACKAGES[pack[1]][lang];
+  if (pack) return packageCopy(pack[1], lang, productName, productDescription);
   const product = pathname.match(/^\/urun\/([^/]+)\/?$/);
   if (product) {
     const item = knownProduct(product[1]);
     const name = productName || item?.name || "Mobilyam Gelsin";
-    const focus = productFocus(product[1], item?.categorySlug || "");
-    const description = productDescription || item?.description || focus[lang].tail;
-    const bit = focus[lang].titleBit;
+    const room = categorySlug || item?.categorySlug || "";
+    const detail = productFocus(product[1], room, subtypeSlug || item?.subtypeSlug || "");
+    const description = productDescription || item?.description || detail[lang].tail;
+    const bit = detail[lang].titleBit;
     const lead = bit.split(" ")[0]?.toLocaleLowerCase("tr") ?? "";
     const title = lead && name.toLocaleLowerCase("tr").includes(lead)
       ? `${name} İstanbul | Mobilyam Gelsin`
       : `${name} | ${bit} | Mobilyam Gelsin`;
     return {
       title,
-      description: `${description} ${focus[lang].tail}`,
+      description: `${description} ${detail[lang].tail}`,
     };
   }
   return HOME[lang];
+}
+
+export function packageCopy(slug: string, lang: SeoLang, name?: string, description?: string) {
+  if (PACKAGES[slug]) return PACKAGES[slug][lang];
+  const suffix = lang === "en" ? "Wedding Package in Istanbul" : lang === "ar" ? "باقة زفاف في إسطنبول" : "Düğün Paketi İstanbul";
+  return {
+    title: `${name || slug} | ${suffix} | Mobilyam Gelsin`,
+    description: description || "",
+  };
+}
+
+export function ogAlt(lang: SeoLang) {
+  if (lang === "en") return "Mobilyam Gelsin — fitted wardrobes and custom furniture in Istanbul";
+  if (lang === "ar") return "Mobilyam Gelsin — خزائن مدمجة وأثاث حسب المقاس في إسطنبول";
+  return "Mobilyam Gelsin — İstanbul’da gömme dolap ve özel tasarım mobilya";
 }
 
 export function categoryName(slug: string, lang: SeoLang): string {

@@ -12,7 +12,11 @@ const PackagesScreen = dynamic(() => import("./PackagesScreen"), { loading: () =
 
 const empty = {
   name: "",
+  nameEn: "",
+  nameAr: "",
   description: "",
+  descriptionEn: "",
+  descriptionAr: "",
   categorySlug: "yatak-odasi",
   subtypeSlug: "",
   images: [] as string[],
@@ -141,7 +145,11 @@ function ProductsBody() {
       method: "PATCH",
       body: JSON.stringify({
         name: product.name,
+        nameEn: product.nameEn,
+        nameAr: product.nameAr,
         description: product.description,
+        descriptionEn: product.descriptionEn,
+        descriptionAr: product.descriptionAr,
         categorySlug: product.categorySlug,
         images: product.images,
         subtypeSlug: product.subtypeSlug,
@@ -182,7 +190,11 @@ function ProductsBody() {
       {open && (
         <form onSubmit={save} className="mt-4 grid gap-3 rounded-3xl border border-[#efeae3] bg-white p-4 md:grid-cols-2">
           <label className="text-sm md:col-span-2">Ad<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className={`${fieldClass} mt-1`} /></label>
+          <label className="text-sm">İngilizce ad<input required value={form.nameEn} onChange={(event) => setForm({ ...form, nameEn: event.target.value })} className={`${fieldClass} mt-1`} /></label>
+          <label className="text-sm">Arapça ad<input required value={form.nameAr} onChange={(event) => setForm({ ...form, nameAr: event.target.value })} dir="auto" className={`${fieldClass} mt-1`} /></label>
           <label className="text-sm md:col-span-2">Açıklama<textarea required value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} rows={3} className={`${fieldClass} mt-1`} /></label>
+          <label className="text-sm">İngilizce açıklama<textarea required value={form.descriptionEn} onChange={(event) => setForm({ ...form, descriptionEn: event.target.value })} rows={3} className={`${fieldClass} mt-1`} /></label>
+          <label className="text-sm">Arapça açıklama<textarea required value={form.descriptionAr} onChange={(event) => setForm({ ...form, descriptionAr: event.target.value })} rows={3} dir="auto" className={`${fieldClass} mt-1`} /></label>
           <label className="text-sm">Oda
             <select value={form.categorySlug} onChange={(event) => setForm({ ...form, categorySlug: event.target.value, subtypeSlug: "" })} className={`${fieldClass} mt-1`}>
               {CATEGORIES.map((category) => <option key={category.slug} value={category.slug}>{category.label}</option>)}
@@ -278,7 +290,7 @@ function ProductsBody() {
                 </label>
               )}
               <div className="mt-3 flex gap-2">
-                <button type="button" className={ghostClass} onClick={() => { setEditing(product.id); setForm({ name: product.name, description: product.description, categorySlug: product.categorySlug, subtypeSlug: product.subtypeSlug || "", images: product.images, bestSeller: Boolean(product.bestSeller), bestSellerOrder: product.bestSellerOrder || 0 }); setOpen(true); }}>Düzenle</button>
+                <button type="button" className={ghostClass} onClick={() => { setEditing(product.id); setForm({ name: product.name, nameEn: product.nameEn, nameAr: product.nameAr, description: product.description, descriptionEn: product.descriptionEn, descriptionAr: product.descriptionAr, categorySlug: product.categorySlug, subtypeSlug: product.subtypeSlug || "", images: product.images, bestSeller: Boolean(product.bestSeller), bestSellerOrder: product.bestSellerOrder || 0 }); setOpen(true); }}>Düzenle</button>
                 <button type="button" className={dangerClass} onClick={() => remove(product.id)}>Sil</button>
               </div>
             </div>

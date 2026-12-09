@@ -25,6 +25,24 @@ export function LanguageProvider({ initialLang = "TR", children }: { initialLang
     document.documentElement.lang = lang.toLowerCase();
   }, [lang]);
 
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      if (lang === "TR" || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = (event.target as Element | null)?.closest("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) return;
+      const url = new URL(href, window.location.origin);
+      if (url.origin !== window.location.origin || url.searchParams.get("lang")) return;
+      event.preventDefault();
+      url.searchParams.set("lang", lang.toLowerCase());
+      const next = `${url.pathname}${url.search}${url.hash}`;
+      router.push(next);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [lang, router]);
+
   function setLang(next: Language) {
     setLangState(next);
     const params = new URLSearchParams(window.location.search);
