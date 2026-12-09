@@ -26,6 +26,7 @@ export async function proxy(request: NextRequest) {
 
   if (pathname.startsWith("/admin/giris")) return pass();
   if (pathname === "/api/admin/export" || pathname === "/api/admin/measurements/upcoming") return pass();
+  if (pathname === "/api/admin/products/untranslated" || /^\/api\/admin\/products\/[^/]+\/translations$/.test(pathname)) return pass();
 
   const ok = await verifySessionToken(request.cookies.get(adminCookieName())?.value);
   if (pathname === "/admin" || pathname === "/admin/") {

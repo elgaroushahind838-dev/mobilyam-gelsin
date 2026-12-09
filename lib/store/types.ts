@@ -40,6 +40,7 @@ export interface Store {
   getProduct(idOrSlug: string): Promise<Product | null>;
   createProduct(input: ProductInput): Promise<Product>;
   updateProduct(id: string, input: ProductInput): Promise<Product | null>;
+  updateProductTranslations(id: string, translations: Pick<Product, "nameEn" | "nameAr" | "descriptionEn" | "descriptionAr">): Promise<Product | null>;
   deleteProduct(id: string): Promise<boolean>;
   listOrders(): Promise<Order[]>;
   listOrdersPage(page: ListPage & { status?: Order["status"] }): Promise<{ orders: Order[]; total: number }>;

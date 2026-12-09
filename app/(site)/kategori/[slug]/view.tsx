@@ -199,7 +199,8 @@ const translations = {
 function labelText(value: string | { TR: string; EN: string; AR: string } | undefined, lang: string) {
   if (!value) return "";
   if (typeof value === "object") return value[lang as "TR" | "EN" | "AR"] || value.TR;
-  return (TAG_COPY[value] ?? { TR: value, EN: value, AR: value })[lang as "TR" | "EN" | "AR"];
+  const known = TAG_COPY[value] ?? Object.values(CATEGORY_COPY).find((item) => item.TR === value);
+  return (known ?? { TR: value, EN: value, AR: value })[lang as "TR" | "EN" | "AR"];
 }
 
 function arabicCount(count: number) {
@@ -237,6 +238,7 @@ export default function CategoryPage() {
           tag: string;
           subtypeSlug?: string | null;
           name: { TR: string; EN: string; AR: string };
+          tagLabel?: { TR: string; EN: string; AR: string };
           material?: string;
           date: string;
           img: string;
@@ -247,7 +249,7 @@ export default function CategoryPage() {
           tag: product.tag,
           subtypeSlug: product.subtypeSlug ?? null,
           name: product.name,
-          material: product.material || product.tag,
+          material: product.tagLabel || product.material || product.tag,
           date: product.date,
           img: product.img,
         })));

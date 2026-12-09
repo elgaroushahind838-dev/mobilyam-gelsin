@@ -322,12 +322,21 @@ export function createPostgresStore(): Store {
       const slug = await uniqueSlug(sql, input.slug || String(current[0].slug), id);
       const images = input.images.filter(Boolean);
       const rows = await sql`UPDATE products SET
-        slug = ${slug}, name = ${input.name}, name_en = ${input.nameEn}, name_ar = ${input.nameAr},
-        description = ${input.description}, description_en = ${input.descriptionEn}, description_ar = ${input.descriptionAr},
+        slug = ${slug}, name = ${input.name}, description = ${input.description},
         price = ${input.price}, price_amount = ${input.priceAmount}, category_slug = ${input.categorySlug},
         category_label = ${input.categoryLabel}, tag = ${input.tag}, subtype_slug = ${input.subtypeSlug}, width = ${input.width}, depth = ${input.depth},
         height = ${input.height}, images = ${JSON.stringify(images)}::jsonb,
         best_seller = ${Boolean(input.bestSeller)}, best_seller_order = ${Number(input.bestSellerOrder || 0)}
+        WHERE id = ${id} RETURNING *`;
+      return rows[0] ? asProduct(rows[0] as Record<string, unknown>) : null;
+    },
+    async updateProductTranslations(id, translations) {
+      const sql = await sqlClient();
+      const rows = await sql`UPDATE products SET
+        name_en = ${translations.nameEn},
+        name_ar = ${translations.nameAr},
+        description_en = ${translations.descriptionEn},
+        description_ar = ${translations.descriptionAr}
         WHERE id = ${id} RETURNING *`;
       return rows[0] ? asProduct(rows[0] as Record<string, unknown>) : null;
     },
