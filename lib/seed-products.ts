@@ -88,6 +88,15 @@ const PRODUCT_COPY: Record<string, { nameEn: string; nameAr: string; description
   },
 };
 
+function localizedTag(tag: string, categorySlug: string) {
+  const known = TAG_COPY[tag];
+  if (known) return known;
+  const room = CATEGORY_COPY[categorySlug as keyof typeof CATEGORY_COPY];
+  if (room && (tag === room.TR || tag === categorySlug)) return room;
+  const byLabel = Object.values(CATEGORY_COPY).find((item) => item.TR === tag);
+  return byLabel ?? { TR: tag, EN: tag, AR: tag };
+}
+
 function translated(product: Product) {
   const known = PRODUCT_COPY[product.slug];
   const unchanged = (value: string | undefined, source: string) => !value || value === source;
@@ -354,7 +363,7 @@ export function publicProduct(product: Product) {
     EN: product.categoryLabel,
     AR: product.categoryLabel,
   };
-  const tag = TAG_COPY[product.tag] ?? { TR: product.tag, EN: product.tag, AR: product.tag };
+  const tag = localizedTag(product.tag, product.categorySlug);
   return {
     id: product.id,
     slug: product.slug,

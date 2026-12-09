@@ -110,10 +110,25 @@ export function createFileStore(): Store {
           ...current,
           ...input,
           id: current.id,
+          nameEn: current.nameEn,
+          nameAr: current.nameAr,
+          descriptionEn: current.descriptionEn,
+          descriptionAr: current.descriptionAr,
           slug: uniqueSlug(data.products, input.slug || current.slug, current.id),
           images: input.images.filter(Boolean),
           createdAt: current.createdAt,
         };
+        data.products[index] = next;
+        await writeData(data);
+        return next;
+      });
+    },
+    async updateProductTranslations(id, translations) {
+      return withLock(async () => {
+        const data = await readData();
+        const index = data.products.findIndex((item) => item.id === id);
+        if (index < 0) return null;
+        const next = { ...data.products[index], ...translations };
         data.products[index] = next;
         await writeData(data);
         return next;
